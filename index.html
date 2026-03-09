@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для тебя ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 30% 30%, #ffe6f0, #ffb6c1);
+            font-family: 'Dancing Script', 'Cormorant', 'Georgia', cursive;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Контейнер для частиц tsParticles */
+        #particles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Звёздочки (мерцающие) */
+        .star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff9c4;
+            border-radius: 50%;
+            box-shadow: 0 0 12px 3px rgba(255, 215, 0, 0.9);
+            animation: twinkle 2s infinite ease-in-out;
+            opacity: 0;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.5); }
+            100% { opacity: 0; transform: scale(0.8); }
+        }
+
+        /* Центральный текст */
+        .message {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff1493, 2px 2px 10px rgba(0,0,0,0.2);
+            max-width: 90%;
+            background: rgba(255, 240, 245, 0.2);
+            backdrop-filter: blur(8px);
+            padding: 3rem 4rem;
+            border-radius: 60px;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 30px 50px rgba(255, 105, 180, 0.3);
+            animation: glowPulse 3s infinite alternate, fadeIn 2s ease-out;
+        }
+
+        .message h1 {
+            font-size: clamp(2.5rem, 12vw, 5.5rem);
+            font-weight: 700;
+            letter-spacing: 2px;
+            line-height: 1.3;
+            margin: 0;
+            white-space: nowrap;
+            background: linear-gradient(45deg, #ffe6f0, #fff0f5, #ffe4ec);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px #ffa07a;
+        }
+
+        .message h1 span {
+            display: block;
+            font-size: 0.8em;
+            margin-top: 10px;
+            background: linear-gradient(45deg, #ffdab9, #ffe4b5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @media (max-width: 600px) {
+            .message h1 {
+                white-space: normal;
+                font-size: clamp(2rem, 10vw, 4rem);
+            }
+            .message {
+                padding: 2rem 2rem;
+            }
+        }
+
+        /* Анимация пульсации свечения */
+        @keyframes glowPulse {
+            0% { box-shadow: 0 30px 50px rgba(255, 105, 180, 0.3); }
+            100% { box-shadow: 0 40px 70px rgba(255, 20, 147, 0.6); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Дополнительные украшения — маленькие сердечки по углам */
+        .decor-heart {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.2;
+            user-select: none;
+            pointer-events: none;
+            z-index: 5;
+            animation: float 6s infinite alternate;
+        }
+        .decor-heart:nth-child(1) { top: 20px; left: 20px; }
+        .decor-heart:nth-child(2) { top: 20px; right: 20px; }
+        .decor-heart:nth-child(3) { bottom: 20px; left: 20px; }
+        .decor-heart:nth-child(4) { bottom: 20px; right: 20px; }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-15px) rotate(10deg); }
+        }
+    </style>
+    <!-- Подключаем tsParticles -->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+</head>
+<body>
+    <!-- Контейнер для частиц (падающие сердечки) -->
+    <div id="particles-container"></div>
+
+    <!-- Мерцающие звёздочки (расположены случайно, но можно добавить ещё) -->
+    <div class="star" style="top: 15%; left: 8%; animation-delay: 0s;"></div>
+    <div class="star" style="top: 70%; left: 90%; animation-delay: 0.5s;"></div>
+    <div class="star" style="top: 30%; left: 75%; animation-delay: 1s;"></div>
+    <div class="star" style="top: 80%; left: 15%; animation-delay: 1.5s;"></div>
+    <div class="star" style="top: 45%; left: 40%; animation-delay: 0.2s;"></div>
+    <div class="star" style="top: 90%; left: 55%; animation-delay: 0.8s;"></div>
+    <div class="star" style="top: 10%; left: 60%; animation-delay: 1.2s;"></div>
+    <div class="star" style="top: 55%; left: 20%; animation-delay: 1.7s;"></div>
+    <div class="star" style="top: 85%; left: 80%; animation-delay: 0.3s;"></div>
+    <div class="star" style="top: 25%; left: 30%; animation-delay: 0.9s;"></div>
+    <div class="star" style="top: 65%; left: 45%; animation-delay: 1.4s;"></div>
+    <div class="star" style="top: 95%; left: 10%; animation-delay: 1.9s;"></div>
+
+    <!-- Декоративные сердечки по углам -->
+    <div class="decor-heart">❤️</div>
+    <div class="decor-heart">❤️</div>
+    <div class="decor-heart">❤️</div>
+    <div class="decor-heart">❤️</div>
+
+    <!-- Главное сообщение -->
+    <div class="message">
+        <h1>
+            ты самый лучший,<br>
+            <span>помни это!</span>
+        </h1>
+    </div>
+
+    <script>
+        (async () => {
+            await tsParticles.load({
+                id: "particles-container",
+                options: {
+                    fpsLimit: 60,
+                    background: {
+                        color: "transparent"
+                    },
+                    particles: {
+                        number: {
+                            value: 40,
+                            density: {
+                                enable: true,
+                                area: 800
+                            }
+                        },
+                        color: {
+                            value: ["#ff3366", "#ff6699", "#ff99cc", "#ff0066", "#ff4d4d"]
+                        },
+                        shape: {
+                            type: "heart",
+                            options: {
+                                heart: {
+                                    // можно оставить пустым
+                                }
+                            }
+                        },
+                        size: {
+                            value: { min: 15, max: 30 },
+                            random: true
+                        },
+                        opacity: {
+                            value: 0.8,
+                            random: true,
+                            animation: {
+                                enable: true,
+                                speed: 1,
+                                minimumValue: 0.3
+                            }
+                        },
+                        move: {
+                            enable: true,
+                            speed: 2.5,
+                            direction: "bottom",
+                            straight: false,
+                            outModes: {
+                                default: "out"
+                            },
+                            random: true,
+                            attract: {
+                                enable: false
+                            }
+                        },
+                        rotate: {
+                            value: 0,
+                            direction: "clockwise",
+                            animation: {
+                                enable: true,
+                                speed: 5,
+                                sync: false
+                            }
+                        }
+                    },
+                    detectRetina: true,
+                    emitters: {
+                        direction: "top",
+                        rate: {
+                            quantity: 3,
+                            delay: 0.3
+                        },
+                        position: {
+                            x: 50,
+                            y: 0
+                        },
+                        size: {
+                            width: 100,
+                            height: 0
+                        }
+                    }
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
